@@ -3,6 +3,7 @@ from constants import *
 from player import Player
 from asteroids import Asteroid
 from asteroidfield import AsteroidField
+from shot import Shot
 
 def main():
     pygame.init()
@@ -11,9 +12,11 @@ def main():
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
+    weapon = pygame.sprite.Group()
     Player.containers = (updatable,drawable)
     Asteroid.containers = (asteroids,updatable,drawable)
     AsteroidField.containers = (updatable)
+    Shot.containers = (weapon,updatable,drawable)
     
     print("Starting Asteroids!")
     print(f"Screen width: {SCREEN_WIDTH}")
@@ -37,6 +40,11 @@ def main():
             if asteroid.colliding(player):
                 print("Game over!")
                 return
+
+            for w in weapon:
+                if w.colliding(asteroid):
+                    w.kill()
+                    asteroid.split()
 
         for obj in drawable:
             obj.draw(screen)
